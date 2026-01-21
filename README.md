@@ -1,59 +1,215 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ServiceDesk - Система управления заявками
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel 12 приложение для управления заявками с разделением ролей (пользователь/администратор).
 
-## About Laravel
+## 🚀 Технологии
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **PHP 8.3+**
+- **Laravel 12**
+- **MySQL 8.0**
+- **TailwindCSS**
+- **Laravel Sail (Docker)**
+- **Laravel Breeze** (аутентификация)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📋 Возможности
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Для пользователей:
+- ✅ Регистрация и авторизация
+- ✅ Создание заявок в ServiceDesk
+- ✅ Просмотр своих заявок
+- ✅ Редактирование заявок в статусе "Новая"
+- ✅ Удаление своих заявок
 
-## Learning Laravel
+### Для администраторов:
+- ✅ Просмотр всех заявок
+- ✅ Изменение статуса заявок (новая, в обработке, выполнена, отклонена)
+- ✅ Назначение исполнителей
+- ✅ Полное редактирование любых заявок
+- ✅ Статистика по заявкам
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 🛠️ Установка и запуск
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Требования
+- Docker Desktop
+- Git
 
-## Laravel Sponsors
+### Шаг 1: Клонирование репозитория
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+git clone <your-repository-url>
+cd servicedesk
+```
 
-### Premium Partners
+### Шаг 2: Установка зависимостей и запуск
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+# Установка зависимостей через Sail
+docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    laravelsail/php83-composer:latest \
+    composer install --ignore-platform-reqs
 
-## Contributing
+# Копирование .env файла
+cp .env.example .env
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Запуск Docker контейнеров
+./vendor/bin/sail up -d
 
-## Code of Conduct
+# Генерация ключа приложения
+./vendor/bin/sail artisan key:generate
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Запуск миграций и сидеров
+./vendor/bin/sail artisan migrate --seed
 
-## Security Vulnerabilities
+# Установка NPM зависимостей
+./vendor/bin/sail npm install
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# Сборка фронтенда
+./vendor/bin/sail npm run build
+```
 
-## License
+### Шаг 3: Доступ к приложению
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Откройте в браузере: **http://localhost**
+
+## 👤 Тестовые аккаунты
+
+После запуска `php artisan db:seed` будут созданы следующие пользователи:
+
+| Роль | Email | Пароль |
+|------|-------|--------|
+| Администратор | admin@servicedesk.local | password |
+| Пользователь | user@servicedesk.local | password |
+| Пользователь | maria@servicedesk.local | password |
+
+## 🗂️ Структура проекта
+
+```
+servicedesk/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── TicketController.php          # Контроллер заявок для пользователей
+│   │   │   └── Admin/
+│   │   │       └── TicketController.php      # Контроллер админ-панели
+│   │   ├── Middleware/
+│   │   │   └── AdminMiddleware.php           # Проверка прав админа
+│   ├── Models/
+│   │   ├── User.php                          # Модель пользователя
+│   │   └── Ticket.php                        # Модель заявки
+│   └── Policies/
+│       └── TicketPolicy.php                  # Политики доступа к заявкам
+├── database/
+│   ├── migrations/                           # Миграции БД
+│   └── seeders/
+│       └── UserSeeder.php                    # Заполнение тестовых пользователей
+├── resources/
+│   └── views/
+│       ├── tickets/                          # Страницы заявок для пользователей
+│       └── admin/tickets/                    # Админ-панель
+└── routes/
+    └── web.php                               # Маршруты приложения
+```
+
+## 📊 База данных
+
+### Таблица `users`
+- id, name, email, password
+- **role** (user/admin) - роль пользователя
+- email_verified_at, created_at, updated_at
+
+### Таблица `tickets`
+- id
+- title - название заявки
+- category - категория
+- priority (low/medium/high) - приоритет
+- description - описание
+- user_id - автор заявки
+- assigned_to - исполнитель (nullable)
+- status (new/in_progress/completed/rejected) - статус
+- deadline - срок выполнения
+- created_at, updated_at
+
+## 🧪 Тестирование
+
+```bash
+# Запуск тестов (если есть)
+./vendor/bin/sail artisan test
+
+# Проверка синтаксиса PHP
+find app -name "*.php" -exec php -l {} \;
+```
+
+## 🔧 Полезные команды
+
+```bash
+# Запуск контейнеров
+./vendor/bin/sail up -d
+
+# Остановка контейнеров
+./vendor/bin/sail down
+
+# Просмотр логов
+./vendor/bin/sail logs
+
+# Доступ к MySQL
+./vendor/bin/sail mysql
+
+# Очистка кэша
+./vendor/bin/sail artisan cache:clear
+./vendor/bin/sail artisan config:clear
+./vendor/bin/sail artisan route:clear
+./vendor/bin/sail artisan view:clear
+
+# Пересоздание базы данных
+./vendor/bin/sail artisan migrate:fresh --seed
+```
+
+## 📦 Экспорт базы данных
+
+```bash
+# Создать дамп базы данных
+./vendor/bin/sail mysql servicedesk -u sail -p > dump.sql
+# Пароль: password
+```
+
+## 🚀 CI/CD
+
+Проект использует GitHub Actions для автоматической проверки кода при каждом push:
+
+- ✅ Проверка PHP синтаксиса
+- ✅ Установка зависимостей
+- ✅ Запуск миграций
+- ✅ Сборка фронтенда
+- ✅ Запуск тестов
+
+## 📝 Лицензия
+
+Этот проект создан в учебных целях.
+
+## 👨‍💻 Автор
+
+Alibek Tasten SE-2314
+
+---
+
+## ❓ Возможные проблемы
+
+### Ошибка "Port already in use"
+```bash
+# Остановите все запущенные контейнеры
+./vendor/bin/sail down
+docker ps
+```
+
+### Ошибка прав доступа
+```bash
+chmod -R 777 storage bootstrap/cache
+```
+
+### Не применяются стили
+```bash
+./vendor/bin/sail npm run build
+```
